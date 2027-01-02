@@ -146,11 +146,22 @@ a.navbar-item.nav-external::after,
 }
 
 @media screen and (max-width: 1023px) {
+  /* Let long menus scroll without moving the toggle out of reach. */
+  .navbar > .container {
+    display: flex;
+    flex-direction: column;
+    max-height: 100vh;
+    max-height: 100dvh;
+  }
+  .navbar-brand {
+    flex: none;
+  }
   .navbar-brand .navbar-item {
     align-items: center;
     display: flex;
   }
   .navbar-menu {
+    overflow-y: auto;
     padding: 0.5rem 0;
   }
   .navbar-menu.is-active {
